@@ -1,0 +1,118 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Syne:wght@400;600;700;800&display=swap');
+
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 120px 80px 80px;
+  position: relative; z-index: 1;
+}
+.hero-content { max-width: 720px; }
+
+.hero-tag {
+  font-size: 11px; color: var(--green);
+  letter-spacing: 0.3em; text-transform: uppercase;
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 12px;
+  animation: fadeDown 0.8s ease both;
+}
+.hero-tag-line { width: 40px; height: 1px; background: var(--green); flex-shrink: 0; }
+
+.hero-name {
+  font-family: var(--sans);
+  font-size: clamp(56px, 10vw, 128px);
+  font-weight: 800; line-height: 0.88;
+  letter-spacing: -0.03em; margin-bottom: 24px;
+  background: linear-gradient(135deg, #ffffff 0%, #9db89d 55%, #00ff41 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  animation: fadeUp 0.8s 0.1s ease both; cursor: default;
+}
+.hero-name:hover { animation: glitch 0.4s steps(1) forwards; }
+@keyframes glitch {
+  0%,100% { filter: none; }
+  20% { filter: drop-shadow(-2px 0 #00ff41) drop-shadow(2px 0 #ff0040); }
+  40% { filter: drop-shadow(2px 0 #00ff41) drop-shadow(-2px 0 #ff0040); }
+  60% { filter: none; }
+}
+
+.hero-subtitle {
+  font-size: clamp(13px, 1.8vw, 18px); color: var(--text3);
+  letter-spacing: 0.04em; margin-bottom: 24px; font-weight: 300;
+  animation: fadeUp 0.8s 0.2s ease both;
+}
+.hero-subtitle em { color: var(--green); font-style: normal; font-weight: 500; }
+
+.hero-desc {
+  font-size: clamp(13px, 1.4vw, 15px); line-height: 1.85; color: var(--text2);
+  margin-bottom: 48px; max-width: 560px;
+  animation: fadeUp 0.8s 0.3s ease both;
+}
+
+/* CTA buttons — all same height, consistent border */
+.hero-cta {
+  display: flex; gap: 12px; flex-wrap: wrap;
+  animation: fadeUp 0.8s 0.4s ease both;
+}
+.hero-cta .btn {
+  padding: 13px 28px;
+  font-size: 12px; letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+/* Resume button — matches btn-outline exactly */
+.btn-resume {
+  background: transparent !important;
+  color: var(--green) !important;
+  border: 1px solid var(--border2) !important;
+}
+.btn-resume:hover {
+  border-color: var(--green) !important;
+  background: var(--green-dimmer) !important;
+  box-shadow: var(--glow) !important;
+  transform: none;
+}
+
+.hero-stats {
+  position: absolute; right: 80px; bottom: 80px;
+  display: flex; flex-direction: column; gap: 28px; text-align: right;
+  animation: fadeLeft 0.8s 0.5s ease both;
+}
+.stat-num {
+  font-family: var(--sans); font-size: 38px; font-weight: 800;
+  color: var(--green); line-height: 1; text-shadow: var(--glow);
+}
+.stat-label { font-size: 10px; color: var(--text3); letter-spacing: 0.2em; text-transform: uppercase; margin-top: 4px; }
+
+@keyframes fadeUp   { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:none; } }
+@keyframes fadeDown { from { opacity:0; transform:translateY(-20px); } to { opacity:1; transform:none; } }
+@keyframes fadeLeft { from { opacity:0; transform:translateX(20px); } to { opacity:1; transform:none; } }
+
+/* ── Responsive ─────────────────────────────────────────────────────────── */
+/* Large monitor (1440px+) */
+@media (min-width: 1440px) {
+  .hero { padding: 140px 120px 100px; }
+  .hero-stats { right: 120px; bottom: 100px; }
+}
+
+/* Laptop (1024px–1439px) — default styles cover this */
+
+/* Tablet landscape (768px–1023px) */
+@media (max-width: 1023px) {
+  .hero { padding: 110px 48px 160px; }
+  .hero-stats { position: static; flex-direction: row; gap: 32px; margin-top: 48px; text-align: left; }
+  .stat-num { font-size: 30px; }
+}
+
+/* Tablet portrait + large phone (480px–767px) */
+@media (max-width: 767px) {
+  .hero { padding: 100px 24px 48px; }
+  .hero-cta { gap: 8px; }
+  .hero-cta .btn { padding: 12px 20px; font-size: 11px; }
+  .hero-stats { flex-direction: row; flex-wrap: wrap; gap: 24px 40px; }
+  .stat-num { font-size: 28px; }
+}
+
+/* Small phone (< 480px) */
+@media (max-width: 479px) {
+  .hero-cta { flex-direction: column; }
+  .hero-cta .btn { width: 100%; text-align: center; }
+  .hero-stats { flex-direction: row; }
+}

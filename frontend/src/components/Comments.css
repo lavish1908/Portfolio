@@ -1,0 +1,27 @@
+.comments-section { background: var(--bg3); position: relative; z-index: 1; }
+.comments-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.comments-disabled { background: var(--surface); border: 1px solid var(--border); padding: 32px 40px; font-size: 13px; line-height: 2; }
+.t-prompt { color: var(--green); } .t-cmd { color: var(--text); } .t-out { color: var(--text3); }
+.comment-form-label { font-size: 10px; color: var(--green); letter-spacing: 0.3em; text-transform: uppercase; margin-bottom: 20px; }
+.comment-form { display: flex; flex-direction: column; gap: 16px; }
+.form-hint { color: var(--text3); font-size: 9px; }
+.char-count { font-size: 10px; color: var(--text3); text-align: right; margin-top: 4px; }
+.form-submit { width: 100%; text-align: center; }
+.form-submit:disabled { opacity: 0.5; cursor: not-allowed; transform: none !important; box-shadow: none !important; }
+.cooldown-bar { height: 2px; background: var(--border2); margin-top: 8px; overflow: hidden; }
+.cooldown-fill { height: 100%; background: var(--green); transition: width 1s linear; box-shadow: 0 0 6px var(--green); }
+.comment-feed { display: flex; flex-direction: column; gap: 2px; max-height: 600px; overflow-y: auto; }
+.comment-feed::-webkit-scrollbar { width: 2px; }
+.comment-feed::-webkit-scrollbar-thumb { background: var(--border2); }
+.comment-card { background: var(--surface); border: 1px solid var(--border); padding: 20px 24px; position: relative; transition: border-color 0.2s; animation: slideIn 0.4s cubic-bezier(0.16,1,0.3,1) both; }
+.comment-card:hover { border-color: var(--border2); }
+.comment-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--green); opacity: 0; transition: opacity 0.2s; }
+.comment-card:hover::before { opacity: 1; }
+@keyframes slideIn { from { opacity:0; transform: translateX(-12px); } to { opacity:1; transform:none; } }
+.comment-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.comment-name { font-size: 13px; color: var(--green); font-weight: 600; letter-spacing: 0.04em; }
+.comment-time { font-size: 10px; color: var(--text3); letter-spacing: 0.1em; }
+.comment-msg { font-size: 13px; color: var(--text2); line-height: 1.7; word-break: break-word; }
+@media (max-width: 768px) { .comments-grid { grid-template-columns: 1fr; } .comment-feed { max-height: 400px; } }
+
+@media (max-width: 1023px) { .comments-grid { grid-template-columns: 1fr; gap: 40px; } }
