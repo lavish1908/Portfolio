@@ -13,3 +13,4 @@ frontend/.env
 .env
 *.zip
 .DS_Store
+.idea/
