@@ -16,9 +16,7 @@ services:
       retries: 5
 
   backend:
-    build:
-      context: ./backend
-      dockerfile: Dockerfile
+    image: lavishgupta/portfolio-backend:latest
     container_name: portfolio_backend
     restart: unless-stopped
     depends_on:
@@ -41,11 +39,7 @@ services:
       - "8080"
 
   frontend:
-    build:
-      context: ./frontend
-      dockerfile: Dockerfile
-      args:
-        VITE_API_URL: ""
+    image: lavishgupta/portfolio-frontend:latest
     container_name: portfolio_frontend
     restart: unless-stopped
     depends_on:
@@ -55,3 +49,63 @@ services:
 
 volumes:
   postgres_data:
+
+# docker-compose.local.yml
+# Use this for LOCAL TESTING (builds from source, not Docker Hub)
+# Run: docker compose -f docker-compose.local.yml up --build -d
+
+#services:
+#  postgres:
+#    image: postgres:16-alpine
+#    container_name: portfolio_db
+#    restart: unless-stopped
+#    environment:
+#      POSTGRES_DB: portfoliodb
+#      POSTGRES_USER: ${DB_USERNAME:-portfolio_user}
+#      POSTGRES_PASSWORD: ${DB_PASSWORD:-localpassword}
+#    volumes:
+#      - postgres_data:/var/lib/postgresql/data
+#    healthcheck:
+#      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-portfolio_user} -d portfoliodb"]
+#      interval: 10s
+#      timeout: 5s
+#      retries: 5
+#
+#  backend:
+#    build:
+#      context: ./backend
+#      dockerfile: Dockerfile
+#    container_name: portfolio_backend
+#    restart: unless-stopped
+#    depends_on:
+#      postgres:
+#        condition: service_healthy
+#    environment:
+#      DATABASE_URL: jdbc:postgresql://postgres:5432/portfoliodb
+#      DB_DRIVER: org.postgresql.Driver
+#      DB_USERNAME: ${DB_USERNAME:-portfolio_user}
+#      DB_PASSWORD: ${DB_PASSWORD:-localpassword}
+#      JPA_DIALECT: org.hibernate.dialect.PostgreSQLDialect
+#      RESEND_API_KEY: ${RESEND_API_KEY:-RESEND_KEY_NOT_SET}
+#      RESEND_FROM_EMAIL: ${RESEND_FROM_EMAIL:-onboarding@resend.dev}
+#      CONTACT_RECIPIENT_EMAIL: ${CONTACT_RECIPIENT_EMAIL:-test@example.com}
+#      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-changeme123}
+#      RESUME_FILE_ID: ${RESUME_FILE_ID:-}
+#      RESUME_FILE_TYPE: ${RESUME_FILE_TYPE:-doc}
+#      CORS_ALLOWED_ORIGINS: http://localhost
+#    expose:
+#      - "8080"
+#
+#  frontend:
+#    build:
+#      context: ./frontend
+#      dockerfile: Dockerfile
+#    container_name: portfolio_frontend
+#    restart: unless-stopped
+#    depends_on:
+#      - backend
+#    ports:
+#      - "80:80"
+#
+#volumes:
+#  postgres_data:
