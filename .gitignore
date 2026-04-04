@@ -1,0 +1,16 @@
+# Backend
+backend/target/
+backend/.env
+*.class
+*.jar
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+
+# Root
+.env
+*.zip
+.DS_Store
+.idea/
